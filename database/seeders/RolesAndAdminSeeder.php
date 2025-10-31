@@ -1,0 +1,25 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+class RolesAndAdminSeeder extends Seeder
+{
+    public function run()
+    {
+        Role::firstOrCreate(['name'=>'admin']);
+        Role::firstOrCreate(['name'=>'teacher']);
+        Role::firstOrCreate(['name'=>'student']);
+
+        $admin = User::firstOrCreate(
+            ['email'=>'admin@example.com'],
+            ['name'=>'Admin','password'=>Hash::make('secret123')]
+        );
+        $admin->assignRole('admin');
+    }
+}
+
